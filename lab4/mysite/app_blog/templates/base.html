@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мій блог{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+        .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+        header { background: #2c3e50; color: #fff; padding: 16px 0; margin-bottom: 30px; }
+        header h1 a { color: #fff; text-decoration: none; font-size: 1.6rem; }
+        nav { margin-top: 6px; }
+        nav a { color: #bdc3c7; text-decoration: none; margin-right: 14px; font-size: 0.9rem; }
+        nav a:hover { color: #fff; }
+        footer { margin-top: 50px; padding: 20px 0; text-align: center; color: #999; font-size: 0.85rem; border-top: 1px solid #ddd; }
+        .card { background: #fff; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+        .card h2 a { color: #2c3e50; text-decoration: none; }
+        .card h2 a:hover { color: #2980b9; }
+        .meta { font-size: 0.82rem; color: #999; margin: 6px 0 12px; }
+        .tag { background: #eaf1f8; color: #2980b9; padding: 2px 8px; border-radius: 3px; font-size: 0.78rem; }
+        .btn { display: inline-block; padding: 8px 18px; background: #2980b9; color: #fff; border-radius: 4px; text-decoration: none; font-size: 0.9rem; }
+        .btn:hover { background: #1f6395; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1><a href="/">Мій Django Блог</a></h1>
+        <nav>
+            <a href="/">Головна</a>
+            <a href="/admin/">Адмін</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    <div class="container">
+        <p>Django Blog &copy; 2024. Розроблено за допомогою Django.</p>
+    </div>
+</footer>
+</body>
+</html>

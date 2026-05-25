@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ article.title }} — Мій блог{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="font-size:1.6rem; margin-bottom:10px;">{{ article.title }}</h1>
+    <div class="meta">
+        Опубліковано: {{ article.pub_date|date:"d.m.Y H:i" }}
+        {% if article.category %}
+            &nbsp;|&nbsp; <span class="tag">{{ article.category }}</span>
+        {% endif %}
+    </div>
+
+    <div style="margin-top:20px; line-height:1.7;">
+        {{ article.description|linebreaks }}
+    </div>
+
+    {% if article.images.all %}
+    <div style="margin-top:24px;">
+        <h3 style="margin-bottom:12px;">Зображення</h3>
+        {% for img in article.images.all %}
+        <figure style="margin-bottom:16px;">
+            <img src="{{ img.image.url }}" alt="{{ img.title }}" style="max-width:100%; border-radius:4px;">
+            {% if img.title %}<figcaption style="font-size:0.85rem; color:#888; margin-top:4px;">{{ img.title }}</figcaption>{% endif %}
+        </figure>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<a href="/" style="color:#2980b9;">&larr; Повернутись до списку</a>
+{% endblock %}

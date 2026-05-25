@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Головна — Мій блог{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom:20px;">Останні статті</h2>
+
+{% if articles %}
+    {% for article in articles %}
+    <div class="card">
+        <h2><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h2>
+        <div class="meta">
+            {{ article.pub_date|date:"d.m.Y" }}
+            {% if article.category %}
+                &nbsp;|&nbsp; <span class="tag">{{ article.category }}</span>
+            {% endif %}
+        </div>
+        <p>{{ article.description|truncatewords:30 }}</p>
+        <br>
+        <a class="btn" href="{{ article.get_absolute_url }}">Читати далі &rarr;</a>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p>Статей ще немає. <a href="/admin/">Додайте першу статтю</a> через панель адміністратора.</p>
+    </div>
+{% endif %}
+{% endblock %}
